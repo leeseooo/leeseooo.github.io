@@ -6,7 +6,7 @@
   <title>이서영</title>
   <meta name="description" content="프론트엔드 개발자 이서영이 만든 것들" />
   <meta property="og:title" content="이서영" />
-  <meta property="og:description" content="FIRST LAP, 손금 사주 리딩, 흩뿌리기, ZERO LOG" />
+  <meta property="og:description" content="FIRST LAP, 손금 사주 리딩, Text Interaction, ZERO LOG" />
   <meta property="og:image" content="https://leeseooo.github.io/img/firstlap.png" />
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -23,6 +23,8 @@
     a:hover { color: #0b57d0; }
     h1 { font-size: 22px; margin: 0; }
     .me { margin: 6px 0 0; color: #555; }
+    .bio { margin-top: 14px; color: #333; }
+    .bio p { margin: 0 0 10px; }
     .me a { margin-right: 12px; }
     section { margin-top: 72px; }
     h2 { font-size: 19px; margin: 0; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
@@ -38,36 +40,37 @@
 <body>
   <main>
     <h1>이서영</h1>
-    <p class="me">프론트엔드 개발자. 회사 일 말고 따로 만든 것들을 모아둔다.</p>
+    <div class="bio">
+      <p>3년 차 프로덕트 프론트엔드 엔지니어 이서영입니다. 글로벌 오디오 플랫폼을 만들어 왔고, 지금은 인앱 웹뷰에서 도는 H5 게임 포털을 만들고 있습니다.</p>
+      <p>대규모 서비스의 아키텍처를 설계하고, 레거시를 무중단으로 옮기고, 성능과 SEO, AEO, GEO를 개선하는 일을 주도해 왔습니다. 서비스를 키울 아이디어가 생기면 PoC부터 만들어서 먼저 제안하는 편입니다.</p>
+      <p>요즘은 AI 에이전트로 팀의 반복 작업을 자동화해서 개발 경험(DX)을 개선하는 데 관심이 많습니다.</p>
+    </div>
     <p class="me"><a href="https://github.com/leeseooo">GitHub</a><a href="https://zero-log-two.vercel.app">블로그</a></p>
 
     <section>
       <h2><a href="https://hyrox-first-lap.pages.dev">FIRST LAP</a><small>2026.10</small></h2>
-      <p>HYROX 룰북을 읽어도 경기 흐름이 머릿속에 안 그려져서, 경기장 안을 1인칭으로 지나가 보게 만들었다. 화면을 누르고 있으면 두 배로 달리고 심박이 오른다. 100%를 넘기면 퍼진다.</p>
-      <p>three.js가 안 뜨는 브라우저를 위해 WebGL 렌더러를 하나 더 짰다.</p>
+      <p>HYROX 서울에 참가했던 경험을 토대로 만든 하이록스 시뮬레이터입니다. 하이록스를 모르는 사람도 8개 종목이 들어간 레이스를 직접 체험해 볼 수 있습니다.</p>
       <div class="meta">Vanilla JS, three.js, Cloudflare Pages<a href="https://hyrox-first-lap.pages.dev">열기</a><a href="https://github.com/leeseooo/hyrox-first-lap">코드</a></div>
       <a class="shot" href="https://hyrox-first-lap.pages.dev"><img src="img/firstlap.png" alt="FIRST LAP 첫 화면" width="1200" height="630" /></a>
     </section>
 
     <section>
       <h2><a href="https://palm-saju-reading.vercel.app">손금 사주 리딩</a><small>2026.05</small></h2>
-      <p>생년월일을 넣으면 명식과 대운을 계산하고, 손 사진 위에 손금을 그리면 둘을 엮어서 풀이를 써준다. 만세력 계산은 lunar-javascript에 맡겼고, 60개 일주마다 성향 문장을 따로 썼다.</p>
-      <p>손 사진은 서버에 올리지 않는다. MediaPipe가 브라우저 안에서 손을 찾는다.</p>
+      <p>용한 사주 풀이를 찾고 계시나요? 생년월일을 넣어 명식과 대운을 계산하고, 손 사진 위에 직접 손금을 그려 보세요.</p>
       <div class="meta">React, TypeScript, MediaPipe, Vercel<a href="https://palm-saju-reading.vercel.app">열기</a><a href="https://github.com/leeseooo/palm-saju-reading">코드</a></div>
       <a class="shot" href="https://palm-saju-reading.vercel.app"><img src="img/palm-saju.png" alt="손금 사주 리딩 첫 화면" width="1200" height="630" loading="lazy" /></a>
     </section>
 
     <section>
-      <h2><a href="https://leeseooo.github.io/text-interaction/">흩뿌리기</a><small>2025.06</small></h2>
-      <p>타이틀 문구에 애니메이션을 넣을 때마다 비슷한 코드를 새로 짜고 있어서 React 컴포넌트 하나로 묶었다. 모션은 프리셋 객체로 등록하니까 새 효과를 넣을 때 CSS를 열 일이 없다.</p>
-      <p>한글을 글자 단위로 흩뿌리면 단어 한가운데서 줄이 바뀐다. 그래서 단어마다 span을 한 겹 더 씌웠다.</p>
+      <h2><a href="https://leeseooo.github.io/text-interaction/">Text Interaction</a><small>2025.06</small></h2>
+      <p>텍스트 애니메이션 프리셋 프로젝트입니다. 자주 쓰는 글자 효과를 재사용할 수 있는 컴포넌트로 만들었습니다.</p>
       <div class="meta">React, TypeScript, Web Animations API<a href="https://leeseooo.github.io/text-interaction/">열기</a><a href="https://github.com/leeseooo/text-interaction">코드</a></div>
-      <a class="shot" href="https://leeseooo.github.io/text-interaction/"><img src="img/text-interaction.png" alt="흩뿌리기 플레이그라운드 첫 화면" width="1200" height="630" loading="lazy" /></a>
+      <a class="shot" href="https://leeseooo.github.io/text-interaction/"><img src="img/text-interaction.png" alt="Text Interaction 플레이그라운드 첫 화면" width="1200" height="630" loading="lazy" /></a>
     </section>
 
     <section>
       <h2><a href="https://zero-log-two.vercel.app">ZERO LOG</a><small>2026.07</small></h2>
-      <p>회사에서 부딪힌 문제를 적는 블로그다. RSC로 옮겨서 LCP를 14.5초에서 2.3초로 줄인 글, 첫 스팀 게임을 내기까지 쓴 출시기 두 편이 있다.</p>
+      <p>회사에서 배우고 체득한 경험을 기록합니다.</p>
       <div class="meta">Astro, MDX, Vercel<a href="https://zero-log-two.vercel.app">열기</a><a href="https://github.com/leeseooo/zero-log">코드</a></div>
       <a class="shot" href="https://zero-log-two.vercel.app"><img src="img/zero-log.png" alt="ZERO LOG 첫 화면" width="1200" height="630" loading="lazy" /></a>
     </section>
