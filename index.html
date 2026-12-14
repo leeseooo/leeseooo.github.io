@@ -1,1 +1,209 @@
-<!DOCTYPE html><html lang=""><head><meta charset="utf-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="/wedding-invitation/favicon.ico"><link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&display=swap" rel="stylesheet"><script src="https://use.fontawesome.com/releases/v5.2.0/js/all.js"></script><title>wedding-invitation</title><link href="/wedding-invitation/css/app.55adf360.css" rel="preload" as="style"><link href="/wedding-invitation/js/app.35833488.js" rel="preload" as="script"><link href="/wedding-invitation/js/chunk-vendors.0c1cb4a3.js" rel="preload" as="script"><link href="/wedding-invitation/css/app.55adf360.css" rel="stylesheet"></head><body><noscript><strong>We're sorry but wedding-invitation doesn't work properly without JavaScript enabled. Please enable it to continue.</strong></noscript><div id="app"></div><script src="/wedding-invitation/js/chunk-vendors.0c1cb4a3.js"></script><script src="/wedding-invitation/js/app.35833488.js"></script></body></html>
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>이서영 | 프론트엔드 개발자</title>
+  <meta name="description" content="프론트엔드 개발자 이서영이 직접 기획하고 만든 프로젝트 모음" />
+  <meta property="og:title" content="이서영 | 프론트엔드 개발자" />
+  <meta property="og:description" content="직접 기획하고 만들어서 배포까지 한 프로젝트 네 개" />
+  <meta property="og:image" content="https://leeseooo.github.io/img/firstlap.png" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <style>
+    :root {
+      --paper: #f4f1ea;
+      --ink: #161513;
+      --soft: #6b665d;
+      --line: #d9d3c7;
+      --accent: #e5482d;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+      line-height: 1.6;
+      word-break: keep-all;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+    header { padding: 88px 0 56px; border-bottom: 1px solid var(--ink); }
+    .eyebrow { font-size: 13px; letter-spacing: 0.12em; color: var(--soft); text-transform: uppercase; }
+    h1 { margin-top: 20px; font-size: clamp(40px, 7vw, 84px); line-height: 1.05; letter-spacing: -0.035em; font-weight: 700; }
+    h1 em { font-style: normal; color: var(--accent); }
+    .intro { margin-top: 28px; max-width: 560px; font-size: 17px; color: var(--soft); }
+    .contact { margin-top: 28px; display: flex; gap: 20px; font-size: 15px; font-weight: 600; }
+    .contact a { text-decoration: none; border-bottom: 1.5px solid var(--ink); padding-bottom: 2px; }
+    .contact a:hover { color: var(--accent); border-color: var(--accent); }
+
+    .project {
+      display: grid;
+      grid-template-columns: 56px minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: 32px;
+      padding: 56px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .num { font-size: 14px; font-weight: 600; color: var(--soft); font-variant-numeric: tabular-nums; padding-top: 6px; }
+    .kind { font-size: 13px; color: var(--accent); font-weight: 600; }
+    h2 { margin-top: 6px; font-size: clamp(28px, 3.4vw, 40px); line-height: 1.15; letter-spacing: -0.025em; }
+    .lead { margin-top: 14px; font-size: 18px; font-weight: 600; letter-spacing: -0.01em; }
+    .points { margin-top: 18px; list-style: none; font-size: 15px; color: var(--soft); }
+    .points li { position: relative; padding-left: 16px; margin-top: 6px; }
+    .points li::before { content: ''; position: absolute; left: 0; top: 0.75em; width: 6px; height: 1.5px; background: var(--ink); }
+    .stack { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 6px; }
+    .stack span { font-size: 12px; padding: 3px 9px; border: 1px solid var(--line); border-radius: 999px; color: var(--soft); background: #faf8f3; }
+    .links { margin-top: 24px; display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 11px 18px; font-size: 14px; font-weight: 600; text-decoration: none;
+      border: 1.5px solid var(--ink); border-radius: 999px;
+      transition: background-color 0.2s, color 0.2s;
+    }
+    .btn.primary { background: var(--ink); color: var(--paper); }
+    .btn:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn .arrow { transition: transform 0.2s; }
+    .btn:hover .arrow { transform: translateX(3px); }
+
+    .shot {
+      display: block; overflow: hidden; border-radius: 10px;
+      border: 1px solid var(--line); background: #ddd;
+      aspect-ratio: 1200 / 630; align-self: start;
+    }
+    .shot img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1); }
+    .shot:hover img { transform: scale(1.035); }
+
+    footer { padding: 48px 0 72px; font-size: 13px; color: var(--soft); }
+
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1); }
+    .reveal.in { opacity: 1; transform: none; }
+
+    @media (max-width: 860px) {
+      header { padding: 56px 0 40px; }
+      .project { grid-template-columns: 1fr; gap: 18px; padding: 44px 0; }
+      .num { padding-top: 0; }
+      .shot { order: -1; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .shot img, .btn, .btn .arrow { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="wrap">
+    <p class="eyebrow">Frontend Developer</p>
+    <h1>직접 기획하고<br />끝까지 <em>배포</em>한 것들</h1>
+    <p class="intro">프론트엔드 개발자 이서영이다. 실무에서는 성능, SEO, 인프라 전환을 주로 다뤘고, 퇴근 후에는 궁금한 걸 직접 만들어서 배포까지 해본다. 아래 네 개는 모두 지금 바로 열어볼 수 있다.</p>
+    <nav class="contact">
+      <a href="https://github.com/leeseooo">GitHub</a>
+      <a href="https://zero-log-two.vercel.app">Blog</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <article class="project reveal">
+      <span class="num">01</span>
+      <div>
+        <p class="kind">웹 3D 레이스 체험</p>
+        <h2>FIRST LAP</h2>
+        <p class="lead">처음 HYROX에 나가는 사람을 위한 1인칭 레이스 체험</p>
+        <ul class="points">
+          <li>three.js로 경기장과 장비를 모델링하고, 안 열리는 브라우저에서는 직접 짠 WebGL 렌더러로 되돌아간다</li>
+          <li>누르면 빨라지고 심박이 오르는 페이스 조절, 게임 1초를 대회 34초로 환산한 기록</li>
+          <li>고스트 대결, 기록 공유 링크와 이미지 카드, 키보드만으로 완주 가능한 접근성</li>
+        </ul>
+        <div class="stack"><span>Vanilla JS</span><span>three.js</span><span>WebGL</span><span>Vite</span><span>Cloudflare Pages</span><span>GA4</span></div>
+        <div class="links">
+          <a class="btn primary" href="https://hyrox-first-lap.pages.dev">체험하기 <span class="arrow">→</span></a>
+          <a class="btn" href="https://github.com/leeseooo/hyrox-first-lap">GitHub</a>
+        </div>
+      </div>
+      <a class="shot" href="https://hyrox-first-lap.pages.dev" aria-label="FIRST LAP 열기"><img src="img/firstlap.png" alt="FIRST LAP 첫 화면, 슬레드 푸시 구간의 1인칭 시점" width="1200" height="630" /></a>
+    </article>
+
+    <article class="project reveal">
+      <span class="num">02</span>
+      <div>
+        <p class="kind">웹앱</p>
+        <h2>손금 사주 리딩</h2>
+        <p class="lead">생년월일로 사주를 세우고, 손 사진의 선을 짚어 같이 푸는 리딩</p>
+        <ul class="points">
+          <li>만세력 라이브러리로 명식, 대운, 십성, 신살을 실제로 계산한다</li>
+          <li>60갑자 일주마다 MBTI 결과지 같은 성향 카드를 만들고, 성향 막대는 십성과 오행으로 계산한다</li>
+          <li>손 사진은 MediaPipe로 브라우저 안에서만 분석하고 서버로 보내지 않는다</li>
+        </ul>
+        <div class="stack"><span>React 19</span><span>TypeScript</span><span>Vite</span><span>Tailwind v4</span><span>MediaPipe</span><span>Vitest</span><span>Vercel</span></div>
+        <div class="links">
+          <a class="btn primary" href="https://palm-saju-reading.vercel.app">사주 보러 가기 <span class="arrow">→</span></a>
+          <a class="btn" href="https://github.com/leeseooo/palm-saju-reading">GitHub</a>
+        </div>
+      </div>
+      <a class="shot" href="https://palm-saju-reading.vercel.app" aria-label="손금 사주 리딩 열기"><img src="img/palm-saju.png" alt="손금 사주 리딩 첫 화면" width="1200" height="630" loading="lazy" /></a>
+    </article>
+
+    <article class="project reveal">
+      <span class="num">03</span>
+      <div>
+        <p class="kind">React 컴포넌트 라이브러리</p>
+        <h2>흩뿌리기</h2>
+        <p class="lead">문자, 단어, 줄 단위로 아무 텍스트나 움직이는 React 컴포넌트</p>
+        <ul class="points">
+          <li>애니메이션을 데이터로 정의하는 프리셋 등록 구조라, 새 모션을 넣을 때 CSS를 건드리지 않는다</li>
+          <li>Intl.Segmenter로 이모지와 한글 조합까지 글자 단위로 자르고, 한글 단어가 중간에 끊기지 않게 묶는다</li>
+          <li>div, h1, p 무엇이든 붙는 다형성 컴포넌트, 줄 단위는 ResizeObserver로 실제 줄바꿈을 잰다</li>
+        </ul>
+        <div class="stack"><span>React</span><span>TypeScript</span><span>Web Animations API</span><span>SCSS Modules</span><span>Vitest</span></div>
+        <div class="links">
+          <a class="btn primary" href="https://leeseooo.github.io/text-interaction/">플레이그라운드 <span class="arrow">→</span></a>
+          <a class="btn" href="https://github.com/leeseooo/text-interaction">GitHub</a>
+        </div>
+      </div>
+      <a class="shot" href="https://leeseooo.github.io/text-interaction/" aria-label="흩뿌리기 플레이그라운드 열기"><img src="img/text-interaction.png" alt="흩뿌리기 플레이그라운드 첫 화면" width="1200" height="630" loading="lazy" /></a>
+    </article>
+
+    <article class="project reveal">
+      <span class="num">04</span>
+      <div>
+        <p class="kind">개발 블로그</p>
+        <h2>ZERO LOG</h2>
+        <p class="lead">실무에서 부딪힌 문제를 트러블슈팅 위주로 기록하는 블로그</p>
+        <ul class="points">
+          <li>LCP 14.5초를 2.3초로 줄인 RSC 전환, BFF를 걷어낸 이야기, EKS 전환기 등 17편</li>
+          <li>개인 게임을 스팀에 출시하기까지의 도전기 시리즈</li>
+          <li>Astro와 MDX로 직접 만들고, 글을 고정하는 기능까지 붙였다</li>
+        </ul>
+        <div class="stack"><span>Astro</span><span>MDX</span><span>TypeScript</span><span>Vercel</span></div>
+        <div class="links">
+          <a class="btn primary" href="https://zero-log-two.vercel.app">블로그 가기 <span class="arrow">→</span></a>
+          <a class="btn" href="https://github.com/leeseooo/zero-log">GitHub</a>
+        </div>
+      </div>
+      <a class="shot" href="https://zero-log-two.vercel.app" aria-label="ZERO LOG 열기"><img src="img/zero-log.png" alt="ZERO LOG 블로그 첫 화면" width="1200" height="630" loading="lazy" /></a>
+    </article>
+  </main>
+
+  <footer class="wrap">© 2026 이서영</footer>
+
+  <script>
+    const items = document.querySelectorAll('.reveal')
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in')
+            io.unobserve(entry.target)
+          }
+        })
+      }, { threshold: 0.12 })
+      items.forEach((el) => io.observe(el))
+    } else {
+      items.forEach((el) => el.classList.add('in'))
+    }
+  </script>
+</body>
+</html>
